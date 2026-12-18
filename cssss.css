@@ -170,14 +170,22 @@ html.motion-ready .reveal-on-scroll.is-visible { opacity: 1; transform: translat
 .comment-item { padding: 12px 14px; border-left: 2px solid var(--gold); background: #0b111c; }
 .comment-item strong { font-size: 11px; }
 .comment-item p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
-.google-review { margin-top: 16px; padding: 16px; border-left-color: #73d6e7; }
+.google-reviews-list { display: grid; gap: 12px; margin-top: 20px; }
+.google-reviews-heading { margin: 0; color: var(--gold-pale); font-family: "Barlow Condensed", Impact, sans-serif; font-size: 20px; }
+.google-review-viewport { min-width: 0; }
+.google-review { margin-top: 0; padding: 16px; border-left-color: #73d6e7; }
 .google-review-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .google-review-author { display: grid; gap: 4px; }
 .google-review-author span { color: #929ba9; font-size: 8px; letter-spacing: .12em; }
+.google-review-author .google-review-meta { font-size: 9px; letter-spacing: 0; }
 .google-review-stars { flex-shrink: 0; color: var(--gold); font-size: 14px; letter-spacing: .08em; }
 .google-review > p { margin: 12px 0; color: #c4cbd5; font-size: 12px; line-height: 1.75; }
 .google-review > a { color: var(--gold-pale); font-size: 10px; font-weight: 700; }
 .google-review > a span { padding-left: 5px; }
+.google-review-indicator { display: flex; justify-content: center; }
+.google-review-counter { color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+@keyframes reviewSlideFromRight { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+.google-review.review-enter-from-right { animation: reviewSlideFromRight .55s cubic-bezier(.2, .7, .2, 1) both; }
 
 .contact-strip { padding: 44px 0; background: #151e2c; border-top: 1px solid var(--line); }
 .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }

@@ -179,14 +179,22 @@ html.motion-ready .reveal-on-scroll.is-visible { opacity: 1; transform: translat
 .comment-item { padding: 12px 14px; border-left: 2px solid var(--gold); background: #0b111c; }
 .comment-item strong { font-size: 11px; }
 .comment-item p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
-.google-review { margin-top: 16px; padding: 16px; border-left-color: #73d6e7; }
+.google-reviews-list { display: grid; gap: 12px; margin-top: 20px; }
+.google-reviews-heading { margin: 0; color: var(--gold-pale); font-family: "Barlow Condensed", Impact, sans-serif; font-size: 20px; }
+.google-review-viewport { min-width: 0; }
+.google-review { margin-top: 0; padding: 16px; border-left-color: #73d6e7; }
 .google-review-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .google-review-author { display: grid; gap: 4px; }
 .google-review-author span { color: #929ba9; font-size: 8px; letter-spacing: .12em; }
+.google-review-author .google-review-meta { font-size: 9px; letter-spacing: 0; }
 .google-review-stars { flex-shrink: 0; color: var(--gold); font-size: 14px; letter-spacing: .08em; }
 .google-review > p { margin: 12px 0; color: #c4cbd5; font-size: 12px; line-height: 1.75; }
 .google-review > a { color: var(--gold-pale); font-size: 10px; font-weight: 700; }
 .google-review > a span { padding-left: 5px; }
+.google-review-indicator { display: flex; justify-content: center; }
+.google-review-counter { color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+@keyframes reviewSlideFromRight { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+.google-review.review-enter-from-right { animation: reviewSlideFromRight .55s cubic-bezier(.2, .7, .2, 1) both; }
 
 .contact-strip { padding: 44px 0; background: #151e2c; border-top: 1px solid var(--line); }
 .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
@@ -443,17 +451,61 @@ html.motion-ready .reveal-on-scroll.is-visible { opacity: 1; transform: translat
             <button class="button button-gold" type="submit">Publicar comentario <span aria-hidden="true">↗</span></button>
           </form>
           <p id="comment-status" class="comment-status" aria-live="polite"></p>
-          <article class="comment-item google-review">
-            <div class="google-review-top">
-              <div class="google-review-author">
-                <strong>unacuenta nuevarda</strong>
-                <span>RESEÑA DE GOOGLE</span>
+          <div class="google-reviews-list" role="region" aria-roledescription="carrusel" aria-label="Reseñas de Google">
+            <h4 class="google-reviews-heading">Reseñas de Google</h4>
+            <div class="google-review-viewport" id="google-review-viewport" aria-live="polite">
+            <article class="comment-item google-review">
+              <div class="google-review-top">
+                <div class="google-review-author">
+                  <strong>unacuenta nuevarda</strong>
+                  <span>RESEÑA DE GOOGLE</span>
+                </div>
+                <span class="google-review-stars" aria-label="4 de 5 estrellas">★★★★☆</span>
               </div>
-              <span class="google-review-stars" aria-label="4 de 5 estrellas">★★★★☆</span>
+              <p>Me encantó mi experiencia allí. Sus dueños son gente muy amable y el ambiente que se generó allí dentro es muy familiar; te tratan como si fueras familia, y eso me hizo mucho bien. Los recomiendo. P. D.: me gustaría que arreglaran mejor lo edilicio; a veces, cuando llueve, caen algunas gotas dentro.</p>
+              <a href="https://share.google/phzNYr2NxQn0UuXMY" target="_blank" rel="noopener noreferrer">Ver reseña original en Google <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="comment-item google-review" hidden>
+              <div class="google-review-top">
+                <div class="google-review-author">
+                  <strong>Claudia Zelaya</strong>
+                  <span>RESEÑA DE GOOGLE</span>
+                  <span class="google-review-meta">1 opinión · Hace 2 meses</span>
+                </div>
+                <span class="google-review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              </div>
+              <p>Huufff feliz. Imagínate que en mis 46 años no pise un gimnasio y una mamá del jardín me invitó y es mi lugar favorito mi espacio, mi desconexión con la rutina. Eli la profe una genia que con su alegría y energía nos contagia en cada clase. Tienen que ir se lo recomiendo</p>
+              <a href="https://share.google/irogBrczmaJCNlNJ1" target="_blank" rel="noopener noreferrer">Ver reseña original en Google <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="comment-item google-review" hidden>
+              <div class="google-review-top">
+                <div class="google-review-author">
+                  <strong>Diego Pulido</strong>
+                  <span>RESEÑA DE GOOGLE</span>
+                  <span class="google-review-meta">Local Guide · 13 opiniones · 59 fotos · Hace 2 meses</span>
+                </div>
+                <span class="google-review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              </div>
+              <p>Excelente lugar el ambiente con mucha energía y buena onda tanto en las clases y en la sala de musculación</p>
+              <a href="https://share.google/JUeKH3jDZHq1eulvv" target="_blank" rel="noopener noreferrer">Ver reseña original en Google <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="comment-item google-review" hidden>
+              <div class="google-review-top">
+                <div class="google-review-author">
+                  <strong>Kiara Arrieta</strong>
+                  <span>RESEÑA DE GOOGLE</span>
+                  <span class="google-review-meta">4 opiniones · Hace 6 meses</span>
+                </div>
+                <span class="google-review-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+              </div>
+              <p>Hermoso gimnasio el ambiente súper familiar , siempre están atentos si necesitas algo o para corregirte algún ejercicio . Podés dejar algo en cualquier lado y sabes que va a estar ahí por qué nadie lo toca</p>
+              <a href="https://share.google/1auv4pzCtKIjuOO3d" target="_blank" rel="noopener noreferrer">Ver reseña original en Google <span aria-hidden="true">↗</span></a>
+            </article>
             </div>
-            <p>Me encantó mi experiencia allí. Sus dueños son gente muy amable y el ambiente que se generó allí dentro es muy familiar; te tratan como si fueras familia, y eso me hizo mucho bien. Los recomiendo. P. D.: me gustaría que arreglaran mejor lo edilicio; a veces, cuando llueve, caen algunas gotas dentro.</p>
-            <a href="https://share.google/phzNYr2NxQn0UuXMY" target="_blank" rel="noopener noreferrer">Ver reseña original en Google <span aria-hidden="true">↗</span></a>
-          </article>
+            <div class="google-review-indicator">
+              <span class="google-review-counter" aria-live="polite">1 / 4</span>
+            </div>
+          </div>
           <div id="comment-list" class="comment-list" aria-live="polite"></div>
         </div>
       </div>
@@ -541,6 +593,42 @@ html.motion-ready .reveal-on-scroll.is-visible { opacity: 1; transform: translat
       renderComments();
     }());
   </script>
+<script>
+(function () {
+  var carousel = document.querySelector(".google-reviews-list");
+  if (!carousel) return;
+
+  var reviews = Array.prototype.slice.call(carousel.querySelectorAll(".google-review"));
+  var counter = carousel.querySelector(".google-review-counter");
+  var current = 0;
+  var timer = null;
+
+  function showReview(index, animate) {
+    current = (index + reviews.length) % reviews.length;
+    reviews.forEach(function (review, reviewIndex) {
+      review.hidden = reviewIndex !== current;
+    });
+    var activeReview = reviews[current];
+    activeReview.classList.remove("review-enter-from-right");
+    if (animate) {
+      void activeReview.offsetWidth;
+      activeReview.classList.add("review-enter-from-right");
+    }
+    counter.textContent = (current + 1) + " / " + reviews.length;
+  }
+
+  function startAutoplay() {
+    window.clearInterval(timer);
+    timer = window.setInterval(function () {
+      showReview(current + 1, true);
+    }, 10000);
+  }
+
+  if (!reviews.length || !counter) return;
+  showReview(current, false);
+  startAutoplay();
+}());
+</script>
 <script>
 (function () {
   var assignments = {
